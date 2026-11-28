@@ -17,7 +17,7 @@ def display_application(applications):
 
 def search_application(applications, company):
     for application in applications:
-        if application["Company"] == company:
+        if application["Company"].lower() == company.lower():
             return application
     return None
 
@@ -31,5 +31,6 @@ add_application(applications, "Riot Games", "Caster")
 add_application(applications, "Intuit", "Data Scientist")
 display_application(applications)
 print(search_application(applications, "Riot Games"))
+print(search_application(applications, "riot games"))
 print(search_application(applications, "Intuit"))
 print(search_application(applications, "Chum Bucket"))
