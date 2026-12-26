@@ -1,3 +1,4 @@
+import json
 applications = []
                  
 
@@ -36,6 +37,10 @@ def delete_application(applications, company):
             return True
     return False
 
+def save_applications(applications, filename):
+    with open(filename, mode="w", encoding="utf-8") as f:
+        json.dump(applications, f)
+
     
 
 
@@ -56,3 +61,4 @@ print(update_status(applications, "Chum Bucket", "Interview"))
 display_application(applications)
 print(delete_application(applications, "Krusty Krab"))
 display_application(applications)
+save_applications(applications, "applications.json")
