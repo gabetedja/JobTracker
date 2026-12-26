@@ -28,6 +28,16 @@ def update_status(applications, company, new_status):
             return True
     return False
 
+#first implementation only works bc global variable, need to be able to input company
+def delete_application(applications, company):
+    for application in applications:
+        if application["Company"].lower() == company.lower():
+            applications.remove(application)
+            return True
+    return False
+
+    
+
 
     
     
@@ -43,4 +53,6 @@ print(search_application(applications, "Chum Bucket"))
 print(update_status(applications, "Riot Games", "Interview"))
 print(update_status(applications, "krusty krab", "Rejected"))
 print(update_status(applications, "Chum Bucket", "Interview"))
+display_application(applications)
+print(delete_application(applications, "Krusty Krab"))
 display_application(applications)
