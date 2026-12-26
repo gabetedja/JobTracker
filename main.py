@@ -1,6 +1,5 @@
 import json
-applications = []
-                 
+
 
 def add_application(applications, company, role):
     #implement
@@ -41,24 +40,18 @@ def save_applications(applications, filename):
     with open(filename, mode="w", encoding="utf-8") as f:
         json.dump(applications, f)
 
-    
+def load_applications(filename):
+    try:
+        with open(filename, mode="r", encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []
+       
+if __name__ == "__main__":
+    applications = load_applications("applications.json")
 
 
+
     
     
-#TESTS
-add_application(applications, "Krusty Krab", "Fry Cook")
-add_application(applications, "Riot Games", "Caster")
-add_application(applications, "Intuit", "Data Scientist")
-display_application(applications)
-print(search_application(applications, "Riot Games"))
-print(search_application(applications, "riot giames"))
-print(search_application(applications, "Intuit"))
-print(search_application(applications, "Chum Bucket"))
-print(update_status(applications, "Riot Games", "Interview"))
-print(update_status(applications, "krusty krab", "Rejected"))
-print(update_status(applications, "Chum Bucket", "Interview"))
-display_application(applications)
-print(delete_application(applications, "Krusty Krab"))
-display_application(applications)
-save_applications(applications, "applications.json")
+
