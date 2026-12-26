@@ -21,6 +21,12 @@ def search_application(applications, company):
             return application
     return None
 
+def update_status(applications, company, new_status):
+    for application in applications:
+        if application["Company"].lower() == company.lower():
+            application["Status"] = new_status
+            return True
+    return False
 
 
     
@@ -31,6 +37,10 @@ add_application(applications, "Riot Games", "Caster")
 add_application(applications, "Intuit", "Data Scientist")
 display_application(applications)
 print(search_application(applications, "Riot Games"))
-print(search_application(applications, "riot games"))
+print(search_application(applications, "riot giames"))
 print(search_application(applications, "Intuit"))
 print(search_application(applications, "Chum Bucket"))
+print(update_status(applications, "Riot Games", "Interview"))
+print(update_status(applications, "krusty krab", "Rejected"))
+print(update_status(applications, "Chum Bucket", "Interview"))
+display_application(applications)
