@@ -1,9 +1,12 @@
 import json
+import uuid
 
 
 def add_application(applications, company, role):
     #implement
     dct = {}
+    id = str(uuid.uuid4())
+    dct["ID"] = id
     dct["Company"] = company
     dct["Role"] = role
     dct["Status"] = "Applied"
@@ -11,27 +14,27 @@ def add_application(applications, company, role):
 
 def display_application(applications):
     for application in applications:
-        print("Company: " + application["Company"] + " | " + "Role: " 
+        print("ID: " + application["ID"] + " | " + "Company: " + application["Company"] + " | " + "Role: " 
               + application["Role"] + " | " + "Status: " 
               + application["Status"])
 
-def search_application(applications, company):
+def search_application(applications, id):
     for application in applications:
-        if application["Company"].lower() == company.lower():
+        if application["ID"].lower() == id.lower():
             return application
     return None
 
-def update_status(applications, company, new_status):
+def update_status(applications, id, new_status):
     for application in applications:
-        if application["Company"].lower() == company.lower():
+        if application["ID"].lower() == id.lower():
             application["Status"] = new_status
             return True
     return False
 
 #first implementation only works bc global variable, need to be able to input company
-def delete_application(applications, company):
+def delete_application(applications, id):
     for application in applications:
-        if application["Company"].lower() == company.lower():
+        if application["ID"].lower() == id.lower():
             applications.remove(application)
             return True
     return False
@@ -44,7 +47,7 @@ def load_applications(filename):
     try:
         with open(filename, mode="r", encoding="utf-8") as f:
             return json.load(f)
-    except FileNotFoundError:
+    except (FileNotFoundError, json.JSONDecodeError):
         return []
 
 def menu(applications):
@@ -69,17 +72,17 @@ def menu(applications):
         elif choice == "2":
             display_application(applications)
         elif choice == "3":
-            searched_company = input("What company are you searching for?: ")
-            print(search_application(applications, searched_company))
+            searched_id = input("What ID are you searching for?: ")
+            print(search_application(applications, searched_id))
         elif choice == "4":
-            updated_company = input("What company would you like to update?: ")
+            updated_id = input("What job ID would you like to update?: ")
             updated_status = input("What is your new status?: ")
-            update_status(applications, updated_company, updated_status)
+            update_status(applications, updated_id, updated_status)
             print("Updated!")
         elif choice == "5":
-            deleted_company = input("What company would you like to delete " \
+            deleted_id = input("What company would you like to delete " \
             "your application at?: ")
-            delete_application(applications, deleted_company)
+            delete_application(applications, deleted_id)
             print("Application deleted!")
         elif choice == "6":
             save_applications(applications, "applications.json")
